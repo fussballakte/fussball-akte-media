@@ -90,7 +90,7 @@ def build(key):
             a, s = pop_in(t, ev["cta"], 0.4)
             pulse = 1 + 0.05 * math.sin((t - ev["cta"]) * 9)
             for x, (_, name) in ((XL, c["L"]), (XR, c["Rt"])):
-                f = font(FB, int(54 * s * pulse))
+                f = font(FB, max(8, int(54 * s * pulse)))
                 w = R.text_w(name, f) + 60
                 d = ImageDraw.Draw(L)
                 d.rounded_rectangle([x - w / 2, 1540, x + w / 2, 1540 + 95 * s], radius=48, fill=(60, 255, 133, int(255 * a)))
