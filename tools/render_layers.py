@@ -40,7 +40,7 @@ def bars(L, G, rows, p_list, y0, fmt=str, maxv=None, invert=False):
         x1 = 90 + (900 - 90) * (v / maxv) * p
         dd.rounded_rectangle([90, y + 62, max(100, x1), y + 116], radius=14, fill=col + (255,))
         if i == 0: dg.rounded_rectangle([90, y + 62, max(100, x1), y + 116], radius=14, fill=col + (220,))
-        val = fmt(v) if p >= 0.999 else fmt(v * p)
+        val = fmt(v) if p >= 0.999 else fmt(int(round(v * p)))
         vf = font(FB, 50)
         draw_text(L, val, vf, max(100, x1 - text_w(val, vf) - 16), y + 62, DARK, 1, anchor="l")
 
