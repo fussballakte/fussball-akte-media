@@ -168,7 +168,56 @@ def reel_015(L, G, t):  # Mané 2:56
             shadow_text(L, "COMMENT", font(FXB, 40), W / 2, 1430, WHITE, spacing=6)
             pills(L, ["YES", "NO"], 1490, [GREEN, RED])
 
+def reel_016(L, G, t):  # Messi 8 Ballon d'Ors
+    V = [0, 3.24, 6.71, 10.03, 12.46, 15.05, 17.16]
+    header(L, t, "RECORD FILE #016")
+    dd = ImageDraw.Draw(L); dg = ImageDraw.Draw(G)
+    if t < V[4]:
+        k = ease_out((t - V[1]) / 0.3) if t >= V[1] else 0
+        n = int(round(8 * ease_out(t / 0.9)))
+        size = 470 - 250 * k; cy = 520 - 170 * k
+        big_number(L, G, str(n), size, cy, GOLD if t >= 0.9 else WHITE)
+        shadow_text(L, "BALLON D'ORS", font(FB, 70 - 24 * k), W / 2, cy + size * 1.08, WHITE, spacing=6)
+        if 1.6 <= t < V[1]:
+            stamp(L, "MOST IN HISTORY", W / 2, 1225, 9, 0, size=70, color=RED, angle=-4)
+        if t >= V[1]:
+            panel(dd, 160, 660, W - 160, 790)
+            shadow_text(L, "LIONEL MESSI", font(FB, 74), W / 2, 680, WHITE)
+        years = ["2009", "2010", "2011", "2012", "2015", "2019", "2021", "2023"]
+        lit = [V[1] + 0.8, V[2] + 0.3, V[2] + 0.6, V[2] + 0.9,
+               V[3] + 0.2, V[3] + 0.45, V[3] + 0.7, V[3] + 0.95]
+        if t >= V[1] + 0.8:
+            cw, ch, gap, x0 = 220, 100, 20, 70
+            for i, yr in enumerate(years):
+                x = x0 + (i % 4) * (cw + gap); y = 850 + (i // 4) * (ch + 30)
+                on = t >= lit[i]
+                if on:
+                    dd.rounded_rectangle([x, y, x + cw, y + ch], radius=22, fill=GOLD + (255,))
+                    dg.rounded_rectangle([x, y, x + cw, y + ch], radius=22, fill=GOLD + (200,))
+                    draw_text(L, yr, font(FB, 56), x + cw / 2, y + 16, DARK, 1)
+                else:
+                    dd.rounded_rectangle([x, y, x + cw, y + ch], radius=22, fill=(0, 0, 0, 150),
+                                         outline=(255, 255, 255, 110), width=3)
+                    draw_text(L, "?", font(FB, 56), x + cw / 2, y + 16, GREY, 0.6)
+        if V[2] + 1.4 <= t < V[3] + 1.2:
+            stamp(L, "4 IN A ROW", W / 2, 1210, 9, 0, size=70, color=RED, angle=-4)
+        if t >= V[3] + 1.2:
+            stamp(L, "NO. 8 · 2023", W / 2, 1210, 9, 0, size=70, color=RED, angle=-4)
+    else:
+        big_number(L, G, "8", 220, 330, GOLD)
+        shadow_text(L, "MOST BALLON D'OR WINS", font(FB, 42), W / 2, 580, WHITE, spacing=3)
+        rows = [("MESSI", "ARG", 8, GOLD), ("C. RONALDO", "POR", 5, WHITE), ("PLATINI", "FRA", 3, GREY),
+                ("CRUYFF", "NED", 3, GREY), ("VAN BASTEN", "NED", 3, GREY)]
+        p = [ease_out(clamp((t - V[4] - 0.2 * i) / 0.6)) for i in range(5)]
+        bars(L, G, rows, p, 720)
+        if t >= V[5]:
+            shadow_text(L, "WILL ANYONE REACH 8?", font(FB, 62), W / 2, 1530, GOLD)
+        if t >= V[6]:
+            shadow_text(L, "COMMENT", font(FXB, 40), W / 2, 1620, WHITE, spacing=6)
+            pills(L, ["YES", "NO"], 1680, [GREEN, RED])
+
 REELS = {
+ "016": dict(fn=reel_016, dur=19.2, samples=[0, .12, .24, .36, .5, .7, .9, 1.6, 3.24, 3.39, 3.54, 4.04, 6.71, 7.01, 7.31, 7.61, 8.11, 10.03, 10.23, 10.48, 10.73, 10.98, 11.23, 12.46, 12.6, 12.8, 13.0, 13.2, 13.45, 13.7, 14.0, 15.05, 17.16]),
  "013": dict(fn=reel_013, dur=20.0, samples=[0, .12, .24, .36, .5, .7, .9, 1.96, 4.65, 4.8, 4.95, 8.44, 8.6, 8.76, 8.92, 9.1, 9.35, 10.44, 12.8, 16.43, 18.70]),
  "014": dict(fn=reel_014, dur=21.3, samples=[0, .12, .24, .36, .5, .7, .9, 1.88, 4.31, 4.46, 4.61, 9.56, 13.19, 13.4, 13.6, 13.85, 14.1, 14.4, 14.7, 15.1, 17.32, 19.28]),
  "015": dict(fn=reel_015, dur=20.0, samples=[0, .12, .24, .36, .5, .65, .8, 1.0, 2.59, 5.51, 6.01, 6.61, 7.21, 9.06, 12.15, 12.35, 12.55, 12.8, 13.05, 13.35, 15.93, 18.21]),
