@@ -216,7 +216,55 @@ def reel_016(L, G, t):  # Messi 8 Ballon d'Ors
             shadow_text(L, "COMMENT", font(FXB, 40), W / 2, 1620, WHITE, spacing=6)
             pills(L, ["YES", "NO"], 1680, [GREEN, RED])
 
+def reel_017(L, G, t):  # Pelé 3 World Cups
+    V = [0, 3.87, 5.59, 9.95, 14.0, 18.05, 20.32]
+    header(L, t, "RECORD FILE #017")
+    dd = ImageDraw.Draw(L); dg = ImageDraw.Draw(G)
+    if t < V[4]:
+        k = ease_out((t - V[1]) / 0.3) if t >= V[1] else 0
+        n = int(round(3 * ease_out(t / 0.9)))
+        size = 470 - 250 * k; cy = 520 - 170 * k
+        big_number(L, G, str(n), size, cy, GOLD if t >= 0.9 else WHITE)
+        shadow_text(L, "WORLD CUPS", font(FB, 70 - 24 * k), W / 2, cy + size * 1.08, WHITE, spacing=6)
+        if 1.6 <= t < V[1]:
+            stamp(L, "ONLY ONE PLAYER EVER", W / 2, 1225, 9, 0, size=64, color=RED, angle=-4)
+        if t >= V[1]:
+            panel(dd, 160, 650, W - 160, 830)
+            shadow_text(L, "PELÉ", font(FB, 84), W / 2, 668, WHITE, spacing=4)
+            shadow_text(L, "BRAZIL", font(FB, 44), W / 2, 770, GOLD, spacing=8)
+        years = ["1958", "1962", "1970"]
+        lit = [V[2] + 0.5, V[3] + 0.2, V[3] + 1.8]
+        if t >= V[2]:
+            cw, ch, gap, x0 = 280, 110, 30, 90
+            for i, yr in enumerate(years):
+                x = x0 + i * (cw + gap); y = 890
+                if t >= lit[i]:
+                    dd.rounded_rectangle([x, y, x + cw, y + ch], radius=24, fill=GOLD + (255,))
+                    dg.rounded_rectangle([x, y, x + cw, y + ch], radius=24, fill=GOLD + (200,))
+                    draw_text(L, yr, font(FB, 64), x + cw / 2, y + 16, DARK, 1)
+                else:
+                    dd.rounded_rectangle([x, y, x + cw, y + ch], radius=24, fill=(0, 0, 0, 150),
+                                         outline=(255, 255, 255, 110), width=3)
+                    draw_text(L, "?", font(FB, 64), x + cw / 2, y + 16, GREY, 0.6)
+        if 8.3 <= t < 12.5:
+            stamp(L, "AGED JUST 17", W / 2, 1180, 9, 0, size=70, color=RED, angle=-4)
+        if t >= 12.5:
+            stamp(L, "3 TITLES · 12 YEARS", W / 2, 1180, 9, 0, size=64, color=RED, angle=-4)
+    else:
+        big_number(L, G, "3", 220, 330, GOLD)
+        shadow_text(L, "MOST WORLD CUP WINS", font(FB, 42), W / 2, 580, WHITE, spacing=3)
+        rows = [("PELÉ", "1958·62·70", 3, GOLD), ("CAFU", "1994·02", 2, WHITE),
+                ("RONALDO", "BRA", 2, WHITE), ("MESSI", "2022", 1, GREY)]
+        p = [ease_out(clamp((t - V[4] - 0.25 * i) / 0.6)) for i in range(4)]
+        bars(L, G, rows, p, 720)
+        if t >= V[5]:
+            shadow_text(L, "WILL ANYONE WIN 3?", font(FB, 62), W / 2, 1440, GOLD)
+        if t >= V[6]:
+            shadow_text(L, "COMMENT", font(FXB, 40), W / 2, 1530, WHITE, spacing=6)
+            pills(L, ["YES", "NO"], 1590, [GREEN, RED])
+
 REELS = {
+ "017": dict(fn=reel_017, dur=22.4, samples=[0, .12, .24, .36, .5, .7, .9, 1.6, 3.87, 4.02, 4.17, 5.59, 6.09, 8.3, 10.15, 11.75, 12.5, 14.0, 14.2, 14.4, 14.6, 14.8, 15.05, 15.3, 15.6, 18.05, 20.32]),
  "016": dict(fn=reel_016, dur=19.2, samples=[0, .12, .24, .36, .5, .7, .9, 1.6, 3.24, 3.39, 3.54, 4.04, 6.71, 7.01, 7.31, 7.61, 8.11, 10.03, 10.23, 10.48, 10.73, 10.98, 11.23, 12.46, 12.6, 12.8, 13.0, 13.2, 13.45, 13.7, 14.0, 15.05, 17.16]),
  "013": dict(fn=reel_013, dur=20.0, samples=[0, .12, .24, .36, .5, .7, .9, 1.96, 4.65, 4.8, 4.95, 8.44, 8.6, 8.76, 8.92, 9.1, 9.35, 10.44, 12.8, 16.43, 18.70]),
  "014": dict(fn=reel_014, dur=21.3, samples=[0, .12, .24, .36, .5, .7, .9, 1.88, 4.31, 4.46, 4.61, 9.56, 13.19, 13.4, 13.6, 13.85, 14.1, 14.4, 14.7, 15.1, 17.32, 19.28]),
