@@ -301,7 +301,47 @@ def reel_018(L, G, t):  # Ronaldo 146 international goals
             shadow_text(L, "COMMENT", font(FXB, 40), W / 2, 1400, WHITE, spacing=6)
             pills(L, ["YES", "NO"], 1460, [GREEN, RED])
 
+def reel_019(L, G, t):  # Haaland 36 PL goals in a season
+    V = [0, 3.63, 7.34, 9.77, 14.21, 16.90, 18.78]
+    header(L, t, "RECORD FILE #019")
+    dd = ImageDraw.Draw(L); dg = ImageDraw.Draw(G)
+    if t < V[3]:
+        k = ease_out((t - V[1]) / 0.3) if t >= V[1] else 0
+        n = int(round(36 * ease_out(t / 0.9)))
+        size = 470 - 250 * k; cy = 520 - 170 * k
+        big_number(L, G, str(n), size, cy, GOLD if t >= 0.9 else WHITE)
+        shadow_text(L, "PREMIER LEAGUE GOALS", font(FB, 62 - 20 * k), W / 2, cy + size * 1.08, WHITE, spacing=4)
+        if 1.6 <= t < V[1]:
+            stamp(L, "IN ONE SEASON", W / 2, 1225, 9, 0, size=70, color=RED, angle=-4)
+        if t >= V[1]:
+            panel(dd, 110, 650, W - 110, 830)
+            shadow_text(L, "ERLING HAALAND", font(FB, 74), W / 2, 668, WHITE)
+            shadow_text(L, "2022/23 · FIRST SEASON", font(FB, 42), W / 2, 772, GOLD, spacing=4)
+        if t >= V[2]:
+            x, y = 240, 910
+            dd.rounded_rectangle([x, y, x + 600, y + 170], radius=26, fill=GOLD + (255,))
+            dg.rounded_rectangle([x, y, x + 600, y + 170], radius=26, fill=GOLD + (200,))
+            draw_text(L, "35", font(FB, 84), x + 300, y + 8, DARK, 1)
+            draw_text(L, "GAMES", font(FXB, 32), x + 300, y + 116, DARK, 1, spacing=6)
+            if t >= V[2] + 0.6:
+                stamp(L, "ALL-TIME PL RECORD", W / 2, 1230, 9, 0, size=62, color=RED, angle=-4)
+    else:
+        big_number(L, G, "36", 220, 330, GOLD)
+        shadow_text(L, "MOST GOALS IN ONE PL SEASON", font(FB, 42), W / 2, 580, WHITE, spacing=3)
+        rows = [("HAALAND", "2022/23", 36, GOLD), ("A. COLE", "1993/94", 34, WHITE),
+                ("SHEARER", "1994/95", 34, WHITE)]
+        p = [ease_out(clamp((t - V[3] - 0.4 * i) / 0.6)) for i in range(3)]
+        bars(L, G, rows, p, 720)
+        if V[4] <= t < V[5]:
+            stamp(L, "THEY HAD 42 GAMES", W / 2, 1300, 9, 0, size=64, color=RED, angle=-4)
+        if t >= V[5]:
+            shadow_text(L, "WILL ANYONE BREAK IT?", font(FB, 62), W / 2, 1300, GOLD)
+        if t >= V[6]:
+            shadow_text(L, "COMMENT", font(FXB, 40), W / 2, 1400, WHITE, spacing=6)
+            pills(L, ["YES", "NO"], 1460, [GREEN, RED])
+
 REELS = {
+ "019": dict(fn=reel_019, dur=20.9, samples=[0, .12, .24, .36, .5, .7, .9, 1.6, 3.63, 3.78, 3.93, 7.34, 7.94, 9.77, 9.97, 10.17, 10.37, 10.57, 10.77, 10.97, 11.17, 11.37, 14.21, 16.90, 18.78]),
  "018": dict(fn=reel_018, dur=25.3, samples=[0, .12, .24, .36, .5, .7, .9, 1.6, 5.64, 5.79, 5.94, 8.07, 8.47, 11.86, 15.99, 16.2, 16.4, 16.6, 16.8, 17.0, 17.2, 17.4, 17.6, 21.24, 23.20]),
  "017": dict(fn=reel_017, dur=22.4, samples=[0, .12, .24, .36, .5, .7, .9, 1.6, 3.87, 4.02, 4.17, 5.59, 6.09, 8.3, 10.15, 11.75, 12.5, 14.0, 14.2, 14.4, 14.6, 14.8, 15.05, 15.3, 15.6, 18.05, 20.32]),
  "016": dict(fn=reel_016, dur=19.2, samples=[0, .12, .24, .36, .5, .7, .9, 1.6, 3.24, 3.39, 3.54, 4.04, 6.71, 7.01, 7.31, 7.61, 8.11, 10.03, 10.23, 10.48, 10.73, 10.98, 11.23, 12.46, 12.6, 12.8, 13.0, 13.2, 13.45, 13.7, 14.0, 15.05, 17.16]),
